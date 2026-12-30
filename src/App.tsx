@@ -13,8 +13,12 @@ import {
   FieldError,
   FieldGroup,
   FieldLabel,
+  FieldLegend,
+  FieldSet,
 } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { Separator } from '@/components/ui/separator'
+import { Switch } from '@/components/ui/switch'
 
 type Profile = { name: string; email: string }
 
@@ -86,6 +90,7 @@ function App() {
                 <FieldLabel htmlFor="name">Ім’я</FieldLabel>
                 <Input
                   id="name"
+                  className="h-10"
                   autoComplete="name"
                   value={draft.name}
                   onChange={(e) => update('name', e.target.value)}
@@ -97,6 +102,7 @@ function App() {
                 <FieldLabel htmlFor="email">Пошта</FieldLabel>
                 <Input
                   id="email"
+                  className="h-10"
                   type="email"
                   autoComplete="email"
                   value={draft.email}
@@ -105,12 +111,28 @@ function App() {
                 />
                 <FieldError>{errors.email}</FieldError>
               </Field>
-              <Button type="submit">Зберегти</Button>
+              <Button type="submit" className="h-10">Зберегти</Button>
               <p role="status" className="text-center text-muted-foreground">
                 {saved && 'Зміни збережено'}
               </p>
             </FieldGroup>
           </form>
+          <Separator className="my-6" />
+          <FieldSet>
+            <FieldLegend>Сповіщення</FieldLegend>
+            <FieldGroup>
+              <Field orientation="horizontal">
+                <FieldLabel htmlFor="email-notifications">
+                  Листи на пошту
+                </FieldLabel>
+                <Switch id="email-notifications" defaultChecked />
+              </Field>
+              <Field orientation="horizontal">
+                <FieldLabel htmlFor="product-news">Новини продукту</FieldLabel>
+                <Switch id="product-news" />
+              </Field>
+            </FieldGroup>
+          </FieldSet>
         </CardContent>
       </Card>
     </main>
